@@ -128,6 +128,14 @@ scheduling and background tasks out of the box. See
 We welcome contributions from the community. Please read
 [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
+## Contributors
+
+Thanks to everyone who has contributed to Scopora.
+
+<a href="https://github.com/scopora-ai/scopora/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=scopora-ai/scopora" alt="Scopora contributors" />
+</a>
+
 ## License
 
 Scopora is released under the MIT License. See [LICENSE](LICENSE).
