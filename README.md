@@ -36,7 +36,7 @@ observable task execution — without locking you into one model provider.
 
 - X / Twitter: coming soon
 - Discord: coming soon
-- Website: coming soon
+- Website: https://scopora-ai.github.io/scopora/
 
 ## Quickstart
 
