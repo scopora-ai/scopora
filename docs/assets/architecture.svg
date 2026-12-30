@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" font-family="Arial, sans-serif">
+  <rect width="900" height="420" rx="18" fill="#f6f9ff"/>
+  <text x="450" y="44" text-anchor="middle" font-size="26" font-weight="bold" fill="#0f2a5c">Scopora Architecture</text>
+  <g font-size="17" fill="#123">
+    <rect x="60" y="80" width="220" height="90" rx="12" fill="#dbeafe" stroke="#93c5fd"/>
+    <text x="170" y="118" text-anchor="middle" font-weight="bold">Model Providers</text>
+    <text x="170" y="144" text-anchor="middle">LLM · Embedding · TTS</text>
+    <rect x="340" y="80" width="220" height="90" rx="12" fill="#bfdbfe" stroke="#60a5fa"/>
+    <text x="450" y="118" text-anchor="middle" font-weight="bold">Agent Engine</text>
+    <text x="450" y="144" text-anchor="middle">ReAct · Planning · Events</text>
+    <rect x="620" y="80" width="220" height="90" rx="12" fill="#dbeafe" stroke="#93c5fd"/>
+    <text x="730" y="118" text-anchor="middle" font-weight="bold">Toolkit</text>
+    <text x="730" y="144" text-anchor="middle">Tools · MCP · Skills</text>
+    <rect x="60" y="230" width="220" height="90" rx="12" fill="#e0e7ff" stroke="#a5b4fc"/>
+    <text x="170" y="268" text-anchor="middle" font-weight="bold">Memory</text>
+    <text x="170" y="294" text-anchor="middle">Sessions · RAG · State</text>
+    <rect x="340" y="230" width="220" height="90" rx="12" fill="#c7d2fe" stroke="#818cf8"/>
+    <text x="450" y="268" text-anchor="middle" font-weight="bold">Permissions</text>
+    <text x="450" y="294" text-anchor="middle">Confirm · Bypass · Audit</text>
+    <rect x="620" y="230" width="220" height="90" rx="12" fill="#e0e7ff" stroke="#a5b4fc"/>
+    <text x="730" y="268" text-anchor="middle" font-weight="bold">Agent Service</text>
+    <text x="730" y="294" text-anchor="middle">API · Web UI · Scheduling</text>
+  </g>
+  <g stroke="#2563eb" stroke-width="3" fill="none">
+    <path d="M280 125 H340"/><path d="M560 125 H620"/>
+    <path d="M170 170 V230"/><path d="M450 170 V230"/><path d="M730 170 V230"/>
+  </g>
+  <text x="450" y="382" text-anchor="middle" font-size="16" fill="#456">Model providers, agent engine, toolkit, memory, permissions and service.</text>
+</svg>
