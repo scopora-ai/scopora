@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Scopora — Agents you can watch at work</title>
+<meta name="description" content="Scopora is a lightweight framework for building AI agents with visible task planning, tools, memory and permissions." />
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+<style>
+  :root{
+    --bg:#070b16; --panel:#0d1426; --panel2:#111a30; --text:#e8eefc; --muted:#9fb0d0;
+    --cyan:#22d3ee; --blue:#2563eb; --violet:#7c3aed; --border:#1e2a47;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;background:rgba(7,11,22,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);z-index:10}
+  .nav{display:flex;align-items:center;gap:28px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--text)}
+  .brand img{width:32px;height:32px}
+  .nav nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+  .nav nav a{color:var(--muted)}
+  .nav nav a:hover{color:var(--text);text-decoration:none}
+  .btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:700;font-size:15px}
+  .btn-primary{background:linear-gradient(90deg,var(--blue),var(--violet));color:#fff}
+  .btn-primary:hover{text-decoration:none;opacity:.92}
+  .btn-ghost{border:1px solid var(--border);color:var(--text);background:var(--panel)}
+  .btn-ghost:hover{text-decoration:none;border-color:var(--cyan)}
+  .hero{text-align:center;padding:88px 0 64px;background:radial-gradient(700px 380px at 50% -60px,rgba(37,99,235,.35),transparent 70%),radial-gradient(520px 300px at 82% 0,rgba(124,58,237,.25),transparent 70%)}
+  .hero img.logo{width:132px;height:132px}
+  .hero h1{font-size:64px;margin:14px 0 6px;letter-spacing:-1.5px}
+  .hero .tag{font-size:26px;font-weight:700;background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;margin:0 0 14px}
+  .hero p.sub{color:var(--muted);max-width:680px;margin:0 auto 30px;font-size:18px}
+  .hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .install{margin:34px auto 0;max-width:560px;background:#0a0f1e;border:1px solid var(--border);border-radius:12px;padding:14px 18px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;color:#c7d6f5;text-align:left;overflow-x:auto;white-space:nowrap}
+  .install .p{color:var(--cyan)}
+  section{padding:64px 0}
+  h2{font-size:34px;letter-spacing:-.5px;margin:0 0 10px;text-align:center}
+  .lead{color:var(--muted);text-align:center;max-width:700px;margin:0 auto 40px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:24px}
+  .card h3{margin:0 0 8px;font-size:18px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .card .ic{font-size:26px;margin-bottom:12px}
+  .demo{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+  @media(max-width:820px){.demo{grid-template-columns:1fr}.hero h1{font-size:44px}.nav nav{display:none}}
+  .demo img{width:100%;border-radius:16px;border:1px solid var(--border)}
+  .demo h2,.demo .lead{text-align:left;margin-left:0}
+  pre{background:#0a0f1e;border:1px solid var(--border);border-radius:16px;padding:22px;overflow-x:auto;font-size:14px;line-height:1.55;color:#c7d6f5}
+  pre .k{color:#c084fc} pre .s{color:#86efac} pre .c{color:#64748b}
+  .arch img{width:100%;background:#fff;border-radius:16px;padding:18px}
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+  th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--border);font-size:15px}
+  th{background:var(--panel2)}
+  td{color:var(--muted)} td:first-child{color:var(--text);font-weight:700;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  footer{border-top:1px solid var(--border);padding:36px 0;color:var(--muted);font-size:14px}
+  .foot{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+  .foot .sp{margin-left:auto;display:flex;gap:20px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><img src="assets/logo.svg" alt="Scopora logo" />Scopora</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#demo">Demo</a>
+      <a href="#quickstart">Quickstart</a>
+      <a href="#service">Agent Service</a>
+      <a href="https://github.com/scopora-ai/scopora">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <img class="logo" src="assets/logo.svg" alt="Scopora logo" />
+    <h1>Scopora</h1>
+    <p class="tag">Agents you can watch at work.</p>
+    <p class="sub">Build and run AI agents with visible task planning, tools, memory and
+    permissions — a lightweight, production-minded framework that never locks you
+    into one model provider.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#quickstart">Get started</a>
+      <a class="btn btn-ghost" href="https://github.com/scopora-ai/scopora">View on GitHub</a>
+    </div>
+    <div class="install"><span class="p">$</span> git clone https://github.com/scopora-ai/scopora.git<br /><span class="p">$</span> cd scopora &amp;&amp; pip install -e .</div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Everything an agent needs, in the open</h2>
+    <p class="lead">Clear building blocks you can compose, inspect and trust — no black box between your prompt and the result.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">🧭</div><h3>Task planning</h3><p>Every job breaks into a tracked plan that updates live, so you always see what the agent is doing and what comes next.</p></div>
+      <div class="card"><div class="ic">🔁</div><h3>ReAct loop</h3><p>A reasoning-acting loop with structured output and tool calling, readable from the first line to the last.</p></div>
+      <div class="card"><div class="ic">🧰</div><h3>Toolkit</h3><p>Register plain Python functions as tools, with permission checks before anything executes.</p></div>
+      <div class="card"><div class="ic">🧠</div><h3>Memory</h3><p>Session memory with switchable backends, from in-process dicts to persistent stores.</p></div>
+      <div class="card"><div class="ic">🔌</div><h3>Any model</h3><p>A provider interface for LLM, embedding and TTS models — bring your own API key, swap anytime.</p></div>
+      <div class="card"><div class="ic">🛡️</div><h3>Permissions</h3><p>Confirmation, bypass mode and fine-grained tool control, so agents act only within the bounds you set.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap demo">
+    <div>
+      <h2>Watch the plan, not just the answer</h2>
+      <p class="lead">Scopora turns a request into a visible checklist and ticks steps off as it works — the same task-planning view from the README, running live.</p>
+      <a class="btn btn-primary" href="https://github.com/scopora-ai/scopora">See it in the repo</a>
+    </div>
+    <img src="assets/images/task.gif" alt="Scopora task planning demo" />
+  </div>
+</section>
+
+<section id="quickstart">
+  <div class="wrap">
+    <h2>Your first agent in a minute</h2>
+    <p class="lead">Python 3.11+. Install from source, then:</p>
+    <pre><span class="k">from</span> scopora <span class="k">import</span> Agent, Toolkit
+
+agent = Agent(
+    name=<span class="s">"Friday"</span>,
+    system_prompt=<span class="s">"You're a helpful assistant."</span>,
+    toolkit=Toolkit(),
+)
+
+plan = agent.plan(<span class="s">"Research a topic and write a summary"</span>)
+
+<span class="k">for</span> step <span class="k">in</span> plan:
+    print(step.status, step.title)  <span class="c"># watch each step complete</span></pre>
+  </div>
+</section>
+
+<section class="arch">
+  <div class="wrap">
+    <h2>Architecture</h2>
+    <p class="lead">A small SDK layer for composing agents, and a service layer for shipping them as apps.</p>
+    <img src="assets/architecture.svg" alt="Scopora architecture diagram" />
+  </div>
+</section>
+
+<section id="service">
+  <div class="wrap">
+    <h2>Agent Service</h2>
+    <p class="lead">Ship your agent as an app: a backend service plus a web UI, with sessions, scheduling and background tasks out of the box.</p>
+    <table>
+      <tr><th>Capability</th><th>What you get</th></tr>
+      <tr><td>Serving</td><td>Multi-session isolation, HTTP API, pre-built Web UI</td></tr>
+      <tr><td>Agent team</td><td>Leader-worker orchestration and built-in team tools</td></tr>
+      <tr><td>Channels</td><td>Connect agents to Discord, Telegram, or custom channels</td></tr>
+      <tr><td>Scheduling</td><td>Scheduled tasks, agent wakeup, background offloading</td></tr>
+      <tr><td>Persistence</td><td>Agent state and sessions stored between runs</td></tr>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span><strong style="color:var(--text)">Scopora</strong> — Agents you can watch at work.</span>
+    <span class="sp">
+      <a href="https://github.com/scopora-ai/scopora">GitHub</a>
+      <a href="https://github.com/scopora-ai/scopora/blob/main/CONTRIBUTING.md">Contributing</a>
+      <a href="https://github.com/scopora-ai/scopora/blob/main/LICENSE">MIT License</a>
+    </span>
+  </div>
+</footer>
+</body>
+</html>
