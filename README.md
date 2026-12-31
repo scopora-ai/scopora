@@ -34,7 +34,7 @@ observable task execution — without locking you into one model provider.
 
 ## Community
 
-- X / Twitter: coming soon
+- X / Twitter: [@AgentScopeBase](https://x.com/AgentScopeBase)
 - Discord: coming soon
 - Website: https://scopora-ai.github.io/scopora/
 
